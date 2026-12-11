@@ -24,7 +24,7 @@ API support is not the same thing as adding a custom app to a personal ChatGPT a
 
 Keep the Termux-side protocol standards-based and client-neutral. Do not hard-code the app around a single ChatGPT account feature.
 
-Supported paths should be kept distinct:
+Keep the Termux MCP server independent from the tunnel implementation. The preferred first protocol is MCP stdio, with diagnostics on stderr only; a tunnel runtime can launch the local MCP process when its Android runtime is supported. Do not ship tunnel credentials inside the APK.\n\nSupported paths should be kept distinct:
 1. ChatGPT custom MCP app, only when the user's ChatGPT workspace/account supports custom MCP and configuration is done on web.
 2. OpenAI API application using the Responses API MCP integration, requiring separate API credentials and billing.
 3. Another MCP-compatible client, with its own authentication and security review.
