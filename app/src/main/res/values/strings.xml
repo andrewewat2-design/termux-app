@@ -87,6 +87,19 @@
     <string name="action_open_help">Help</string>
     <string name="action_open_settings">Settings</string>
 
+    <string name="action_ai_workspace">AI Workspace (preview)</string>
+    <string name="ai_workspace_title">AI Workspace</string>
+    <string name="ai_workspace_status">Connection status</string>
+    <string name="ai_workspace_not_connected">Not connected. Pairing and remote access are not enabled.</string>
+    <string name="ai_workspace_intro">The AI Workspace will provide a controlled way for an approved AI client to inspect and work with selected Termux projects. The normal terminal remains fully independent.</string>
+    <string name="ai_workspace_controls_heading">Controls planned before connection</string>
+    <string name="ai_workspace_control_pairing">• Explicit device pairing and revocation</string>
+    <string name="ai_workspace_control_permissions">• Workspace allowlists and per-operation permissions</string>
+    <string name="ai_workspace_control_approval">• Human approval for writes, commands and other privileged actions</string>
+    <string name="ai_workspace_control_audit">• Bounded, redacted audit history</string>
+    <string name="ai_workspace_stage_heading">Development status</string>
+    <string name="ai_workspace_stage_text">Preview stage: native screen only. No network connection, remote request handler or AI command execution is implemented.</string>
+    <string name="ai_workspace_warning">Never share passwords, API keys, SSH keys or other secrets with an AI client.</string>
     <string name="action_report_issue">Report Issue</string>
     <string name="msg_generating_report">Generating Report</string>
     <string name="msg_add_termux_debug_info">Add termux debug info to report?</string>
