@@ -32,7 +32,7 @@ The primary requirement is that a compatible AI client can operate the user's ac
 
 The phone-side MCP server is the stable interface. Keep it client-neutral so ChatGPT, other MCP clients and future local agents can use the same tool contract. Do not couple filesystem or command execution to a single model provider.
 
-### MCP and tunnel topology
+### MCP and tunnel topology\n\nThe companion implementation lives in https://github.com/andrewewat2-design/termux-ai-bridge. Its first read-only MCP stdio prototype exposes status, configured workspaces, bounded file listing/reads and Git status. It is separate from the Android app so protocol code can be tested independently. The prototype and its tests are not yet verified by CI or on Android/Termux.
 
 - Implement the Termux tool server as a separate, testable component with the standard MCP JSON-RPC tool interface.
 - Prefer MCP stdio between the tunnel runtime and the local server for the first Secure MCP Tunnel integration. This avoids opening a local TCP listener.
@@ -140,7 +140,7 @@ Verification gates:
 
 - M0: upstream source audit, baseline build and package-identity decision.
 - M1: native AI Workspace UI, local policy engine, audit log and tests; transport disabled.
-- M2: local agent adapter and explicit approval queue.
+- M2: harden and test the companion MCP server, then integrate its local agent adapter and explicit approval queue.
 - M3: authenticated pairing and outbound transport.
 - M4: compatible remote connector and end-to-end validation.
 - M5: signed APK, migration/restore, physical-device test and release.
