@@ -26,6 +26,34 @@ The first release must not require root, must not expose a public inbound listen
 - `RunCommandService` is the existing external-app/plugin command entry point. It is guarded by the Termux RUN_COMMAND permission and user-controlled external-app policy. It is a useful compatibility reference, not permission to expose an unrestricted remote shell.
 - The app build selects a bootstrap package variant. The bootstrap must match the app's package identity and compiled Termux paths.
 
+## Product correction: remote Termux operation
+
+The primary requirement is that a compatible AI client can operate the user's actual Termux environment through discoverable tools, in the same general way a GitHub connector exposes repository operations. The AI Workspace screen is the pairing, permission, approval and audit control plane; it is not merely an in-app chat window.
+
+The phone-side MCP server is the stable interface. Keep it client-neutral so ChatGPT, other MCP clients and future local agents can use the same tool contract. Do not couple filesystem or command execution to a single model provider.
+
+### MCP and tunnel topology
+
+- Implement the Termux tool server as a separate, testable component with the standard MCP JSON-RPC tool interface.
+- Prefer MCP stdio between the tunnel runtime and the local server for the first Secure MCP Tunnel integration. This avoids opening a local TCP listener.
+- The server must also be transport-adaptable for other MCP clients. If Streamable HTTP is ever enabled locally, bind only to 127.0.0.1, validate Origin, authenticate every request and never bind to 0.0.0.0.
+- Secure MCP Tunnel is a transport/relay, not an authorization layer. The Termux-side policy and approval queue remain authoritative.
+- Run the MCP server and tunnel runtime inside the same Android/Termux trust boundary. The Android foreground service supervises their lifecycle only while the user has explicitly enabled a connection.
+- Do not assume the upstream tunnel-client Linux ARM64 release is a drop-in Android binary. The upstream troubleshooting guide explicitly documents Android/Termux DNS resolver differences and says those diagnostics do not establish Android support. Test the exact runtime on-device; if incompatible, evaluate a Go SDK Android build or a separately hosted relay without weakening the security model.
+- Keep the first release useful without OpenAI tunnel access: local MCP stdio and a compatible local MCP client must remain possible.
+
+### Tool contract
+
+The initial tool surface is specified in `docs/ai-integration/mcp-tool-contract.md`. Tools are narrow and workspace-scoped:
+- status/capability discovery and connection health;
+- list configured workspaces and bounded file listing/reading/search;
+- Git status, diff, log and branch inspection;
+- start, inspect, stream bounded output from and cancel approved jobs;
+- propose file writes/patches and command executions for explicit approval;
+- package installation and Git mutations only through separately approved operations.
+
+Do not expose a generic unrestricted shell tool in the first release. A future command tool must accept a structured executable, argument array, workspace, timeout and output limit, not a raw shell string. It must use a visible approval record for every execution.
+
 ## Proposed user experience
 
 Add an **AI Workspace** entry to the Termux navigation/menu and settings, without replacing the terminal or changing its default startup behavior.
